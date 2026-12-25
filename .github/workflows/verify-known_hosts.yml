@@ -13,15 +13,6 @@ concurrency:
 
 jobs:
   verify:
-    strategy:
-      matrix:
-        idx:
-          - host: github.com
-            docs: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
-          - host: gitlab.com
-            docs: https://docs.gitlab.com/ee/user/gitlab_com/#ssh-known_hosts-entries
-          - host: bitbucket.org
-            docs: https://bitbucket.org/site/ssh
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -34,9 +25,7 @@ jobs:
           path: main
           ref: main
 
-      - name: Verify ${{ matrix.idx.host }} host key
+      - name: Verify host keys
         run: |
           bash main/.github/scripts/verify-known_hosts.sh \
-            gh-ref/ssh/.ssh/known_hosts \
-            "${{ matrix.idx.host }}" \
-            "${{ matrix.idx.docs }}"
+            gh-ref/ssh/.ssh/known_hosts
